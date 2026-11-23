@@ -4,8 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="chess.css">
-    <title>Chess - Play Friends!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Chess - Play Online!</title>
 </head>
 
 <body>
@@ -81,9 +85,19 @@
 
         <div class="extra-info">
             <div class="required_buttons">
+                <button class="game_button" id="reset" onclick="reset()">RESET</button>
                 <button class="game_button" id="resign" onclick="resign()">RESIGN</button>
                 <button class="game_button" id="flip" onclick="flip()">FLIP</button>
                 <button class="game_button" id="undo" onclick="undo()">UNDO</button>
+                <button class="game_button" id="exit" onclick="exit()">EXIT</button>
+                <button class="game_button" id="create-room" onclick="createRoom()">CREATE ROOM</button>
+                <button class="game_button" id="join-room" onclick="joinRoom()">JOIN ROOM</button>
+            </div>
+
+            <div class="room-info" hidden>
+                Room: <span id="room-id"></span><br>
+                White: <span id="white-player"></span><br>
+                Black: <span id="black-player"></span><br>
             </div>
 
             <div class="notations"></div>
@@ -104,12 +118,13 @@
                 <h2 id="who"></h2>
                 <p id="how"></p>
                 <div class="score-display">Number of Moves: <span id="moves"></span></div>
-                <button id="close-popup-btn">Play Again</button>
+                <button id="close-popup-btn" onclick="hideWinnerPopup()">Go Back</button>
             </div>
         </div>
     </div>
 
-    <script src="chess.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
