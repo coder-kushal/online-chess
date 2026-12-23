@@ -31,6 +31,7 @@ const roomInfoEl = document.querySelector(".room-info");
 const roomIdEl = document.querySelector("#room-id");
 const whitePlayerEl = document.querySelector("#white-player");
 const blackPlayerEl = document.querySelector("#black-player");
+const moveSound = new Audio("Pieces/movesound.mp3");
 const startPos = [ // starting configuration of pieces
     "Pieces/rook-black.svg", "Pieces/knight-black.svg", "Pieces/bishop-black.svg", "Pieces/queen-black.svg", "Pieces/king-black.svg", "Pieces/bishop-black.svg", "Pieces/knight-black.svg", "Pieces/rook-black.svg",
     "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg", "Pieces/pawn-black.svg",
@@ -128,6 +129,7 @@ async function update() {
     whiteTurn = !whiteTurn;
     if (whiteTurn) moveCount++;
     render(pieces);
+    moveSound.play();
     attacked_Squares = attackedSquares(pieces, whiteTurn); // it calculates the attacked squares of !whiteTurn
     if (last_move.piece) appendNotation();
     storedCaslingRights.push([w_s_c_right, w_l_c_right, b_s_c_right, b_l_c_right]);
