@@ -477,6 +477,7 @@ function hideWinnerPopup() {
     document.querySelector(".notations").innerHTML = "";
     moveCount = 1;
     resetExtraInfo();
+    document.querySelectorAll(".last-move-highlight").forEach(h => h.classList.remove("last-move-highlight"));
 }
 
 function resetExtraInfo() {
@@ -556,6 +557,11 @@ function undo() {
     b_l_c_right = storedCaslingRights[storedCaslingRights.length - 1][3];
     removeClass();
     clearTimeout(promoTimer);
+    document.querySelectorAll(".last-move-highlight").forEach(h => h.classList.remove("last-move-highlight"));
+    if (last_move.length !== 0) {
+        square[last_move.from].classList.add("last-move-highlight");
+        square[last_move.to].classList.add("last-move-highlight");
+    }
 }
 
 function moveNotation(last_move) {
