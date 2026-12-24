@@ -15,7 +15,7 @@ body {
 .container {
     height: 100%;
     width: 100%;
-    background: linear-gradient(0deg,  #11172a, rgb(13, 75, 75));
+    background: linear-gradient(0deg,  #080808, #02182b);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -32,7 +32,7 @@ body {
 }
 
 .extra-info {
-    background:rgb(13, 75, 75);
+    background: transparent;
     height: 100%;
     width: 30%;
     display: flex;
@@ -59,6 +59,7 @@ body {
     background: black;
     align-content: flex-start;
     gap: 0;
+    border: 1px solid orange;
 }
 
 .notations span {
@@ -124,7 +125,11 @@ body {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     grid-template-rows: repeat(8, 1fr);
-    border: 10px solid black;
+    border: 10px solid rgb(54, 35, 35);
+}
+
+.white-turn {
+    border: 10px solid rgb(216, 216, 216);
 }
 
 .square {
@@ -142,7 +147,7 @@ body {
 }
 
 .dark {
-    background-color: rgb(27, 138, 138);
+    background-color: rgb(150, 150, 150);
 }
 
 .piece {
