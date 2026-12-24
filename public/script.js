@@ -7,15 +7,6 @@ socket.on("updateMove", (infos) => {
     pieces = infos.pieces;
     last_move = infos.lastMove;
     update();
-})const socket = io();
-socket.on("connect", () => {
-    console.log("Connected to server:", socket.id);
-})
-socket.on("updateMove", (infos) => {
-    ownMove = false;
-    pieces = infos.pieces;
-    last_move = infos.lastMove;
-    update();
 })
 
 const board = document.querySelector(".board");
