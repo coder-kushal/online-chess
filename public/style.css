@@ -149,10 +149,15 @@ body {
     height: 50px;
     width: auto;
     cursor: pointer;
+    z-index: 2;
 }
 
-.selected {
-    background-color: lime;
+.selected::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 255, 0, 0.678);
 }
 
 .highlight::after {
@@ -165,10 +170,30 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    z-index: 3;
+    cursor: pointer;
 }
 
-.check {
-    background-color: rgb(255, 0, 0);
+.check::before {
+    content: "";
+    position: absolute;
+    background-color: rgba(255, 0, 0, 0.788);
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.last-move-highlight::before {
+    content: "";
+    position: absolute;
+    background-color: rgba(255, 238, 1, 0.541);
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
 }
 
 .popup-overlay {
