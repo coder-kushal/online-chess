@@ -26,6 +26,7 @@ const flipBtn = document.querySelector("#flip");
 const exitBtn = document.querySelector("#exit");
 exitBtn.hidden = true;
 const joinRoomBtn = document.querySelector("#join-room");
+const startMatchBtn = document.getElementById("start-match-making");
 const notations = document.querySelector(".notations");
 const roomInfoEl = document.querySelector(".room-info");
 const roomIdEl = document.querySelector("#room-id");
@@ -91,19 +92,23 @@ function markCheck() {
 }
 
 function render(pieces) { // places the pieces into the board from 'pieces' array
+    whiteTurn ? board.classList.add("white-turn") : board.classList.remove("white-turn");
     if (storedMoves.length === 0) {
-        undoBtn.disabled = true;
-        resignBtn.disabled = true;
-        resetBtn.disabled = true;
+        undoBtn.hidden = true;
+        resignBtn.hidden = true;
+        resetBtn.hidden = true;
         if (!myColor) {
             createRoomBtn.hidden = false;
             joinRoomBtn.hidden = false;
+            startMatchBtn.hidden = false;
         }
     }
     else {
-        undoBtn.disabled = false;
-        resignBtn.disabled = false;
-        resetBtn.disabled = false;
+        if(!myColor) {
+            undoBtn.hidden = false;
+            resetBtn.hidden = false;
+        }
+        startMatchBtn.hidden = true;
         createRoomBtn.hidden = true;
         joinRoomBtn.hidden = true;
     }
@@ -487,10 +492,11 @@ function resetExtraInfo() {
     createRoomBtn.disabled = false;
     joinRoomBtn.hidden = false;
     joinRoomBtn.disabled = false;
-    undoBtn.hidden = false;
-    undoBtn.disabled = true;
+    undoBtn.hidden = true;
     resignBtn.hidden = true;
-    resetBtn.hidden = false;
+    resetBtn.hidden = true;
+    startMatchBtn.hidden = true;
+    board.classList.add("white-turn");
     myColor = null;
     allowed = true;
     socket.emit("deleteRoom", socket.id);
@@ -733,17 +739,18 @@ socket.on("appendInfo", (roomId, choiceColor) => {
     resignBtn.disabled = true;
     createRoomBtn.hidden = true;
     joinRoomBtn.hidden = true;
+    startMatchBtn.hidden = true;
     undoBtn.hidden = true;
     exitBtn.hidden = false;
     notations.style.height = "50%";
     roomInfoEl.hidden = false;
     roomIdEl.textContent = roomId;
     if (choiceColor === "white") {
-        whitePlayerEl.textContent = `${socket.id} (YOU)`;
+        whitePlayerEl.innerHTML = `${socket.id} <span style="color:yellow;">(YOU)</span>`;
         blackPlayerEl.textContent = "waiting...";
     }
     else {
-        blackPlayerEl.textContent = `${socket.id} (YOU)`;
+        blackPlayerEl.innerHTML = `${socket.id} <span style="color:yellow;">(YOU)</span>`;
         whitePlayerEl.textContent = "waiting...";
     }
 });
@@ -779,6 +786,7 @@ socket.on("sentHtml", html => {
     roomInfoEl.hidden = false;
     createRoomBtn.hidden = true;
     joinRoomBtn.hidden = true;
+    startMatchBtn.hidden = true;
     undoBtn.hidden = true;
     resetBtn.hidden = true;
     resignBtn.hidden = false;
@@ -788,13 +796,13 @@ socket.on("sentHtml", html => {
     let black = document.querySelector("#black-player");
     if (white.textContent.includes("(YOU)")) {
         white.textContent = white.textContent.split(" ")[0];
-        black.textContent += " (YOU)";
+        black.innerHTML += `<span style="color:yellow;"> (YOU)</span>`;
         myColor = "black";
         flip();
     }
     else if (black.textContent.includes("(YOU)")) {
         black.textContent = black.textContent.split(" ")[0];
-        white.textContent += " (YOU)";
+        white.innerHTML += `<span style="color:yellow;"> (YOU)</span>`;
         myColor = "white";
     }
 });
