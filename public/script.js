@@ -128,8 +128,11 @@ async function update() {
     infos.lastMove = last_move;
     whiteTurn = !whiteTurn;
     if (whiteTurn) moveCount++;
+    document.querySelectorAll(".last-move-highlight").forEach(sq => sq.classList.remove("last-move-highlight"));
     render(pieces);
     moveSound.play();
+    square[last_move.from].classList.add("last-move-highlight");
+    square[last_move.to].classList.add("last-move-highlight");
     attacked_Squares = attackedSquares(pieces, whiteTurn); // it calculates the attacked squares of !whiteTurn
     if (last_move.piece) appendNotation();
     storedCaslingRights.push([w_s_c_right, w_l_c_right, b_s_c_right, b_l_c_right]);
