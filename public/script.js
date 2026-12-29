@@ -779,12 +779,14 @@ socket.on("appendJoinInfo", player => {
         whitePlayerEl.textContent = player;
     }
     allowed = true;
+    notifySound.play();
     resignBtn.disabled = false;
     exitBtn.hidden = true;
     socket.emit("infoHtml", roomInfoEl.innerHTML)
 });
 
 socket.on("sentHtml", html => {
+    notifySound.play();
     notations.style.height = "50%";
     roomInfoEl.hidden = false;
     createRoomBtn.hidden = true;
